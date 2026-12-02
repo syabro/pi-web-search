@@ -155,6 +155,18 @@ export function buildSearchRequest(config: SearchProviderConfig, request: Search
 		};
 	}
 
+	if (config.provider === "keenable") {
+		const body: JsonObject = {
+			query: appendDomainFilters(request.query, allowedDomains, blockedDomains),
+			max_results: clamp(maxResults, 1, 20),
+		};
+		return {
+			url: providerUrl(config),
+			init: { method: "POST", headers: contentHeaders({ "X-API-Key": config.apiKey ?? "" }) },
+			body,
+		};
+	}
+
 	if (config.provider === "parallel") {
 		const sourcePolicy: JsonObject = {};
 		if (allowedDomains) sourcePolicy.include_domains = allowedDomains;

@@ -153,6 +153,15 @@ export function normalizeSearchResponse(provider: SearchProvider, payload: unkno
 		);
 	}
 
+	if (provider === "keenable") {
+		return collect(
+			getArray(data.results).map((raw) => {
+				const item = getObject(raw);
+				return result(getString(item?.title), getString(item?.url), getString(item?.snippet));
+			}),
+		);
+	}
+
 	if (provider === "parallel") {
 		return collect(
 			getArray(data.results).map((raw) => {
