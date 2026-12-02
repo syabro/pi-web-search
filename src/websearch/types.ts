@@ -7,6 +7,7 @@ export type SearchProvider =
 	| "serpingapi"
 	| "serply"
 	| "keenable"
+	| "serpkite"
 	| "parallel"
 	| "google-cse"
 	| "z-ai"
